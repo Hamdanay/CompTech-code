@@ -4,7 +4,7 @@ Repositori ini berisi implementasi program simulasi **Front-End Compiler** mini 
 
 ---
 
-## 📌 Fitur Utama & Arsitektur Sistem
+## Fitur Utama & Arsitektur Sistem
 
 1. **Lexical Analyzer (`lexer.py`)**  
    Mengadopsi model **Deterministic Finite Automata (DFA)** untuk melakukan tokenisasi teks mentah:
@@ -32,7 +32,7 @@ Repositori ini berisi implementasi program simulasi **Front-End Compiler** mini 
 
 ---
 
-## 🧪 Kasus Uji & Spesifikasi Pengujian (Test Cases)
+## Kasus Uji & Spesifikasi Pengujian (Test Cases)
 
 Berikut adalah matriks kasus uji untuk memvalidasi ketepatan implementasi automata terhadap grammar formal:
 
@@ -58,7 +58,7 @@ Berikut adalah matriks kasus uji untuk memvalidasi ketepatan implementasi automa
 
 ---
 
-## 🚀 Panduan Menjalankan Program
+## Panduan Menjalankan Program
 
 ### Prasyarat
 * Python versi 3.10 atau yang lebih baru.
