@@ -3,39 +3,57 @@ from pda_postfix import validate_postfix_pda
 from pda_prefix import validate_prefix_pda
 
 def run_test():
-    test_cases_postfix = [
-        ("harga pajak + 100 *", True),   # Valid
-        ("2 3 +", True),                  # Valid
-        ("2 +", False),                   # Kurang operand
-        ("2 3 4 +", False),               # Kelebihan operand
-        ("+ 2 3", False)                  # Format prefix (harus ditolak di postfix)
-    ]
-
-    test_cases_prefix = [
-        ("+ * 2 3 4", True),              # Valid
-        ("+ harga * pajak 100", True),    # Valid
-        ("+ 2", False),                   # Kurang operand
-        ("+ 2 3 4", False),               # Kelebihan operand
-        ("2 3 +", False)                  # Format postfix (harus ditolak di prefix)
-    ]
 
     print("==================================================")
-    print("      TESTING PDA POSTFIX (SHIFT-REDUCE)          ")
+    print("||              PILIH NOTASI PDA                ||")
     print("==================================================")
-    for expr, expected in test_cases_postfix:
+    print("||                                              ||")
+    print("||              1. Postfix                      ||")
+    print("||              2. Prefix                       ||")
+    print("||                                              ||")
+    print("==================================================")
+    notation_choice = int(input("Pilih Notasi[1 | 2]: "))
+
+    if notation_choice == 1:
+        print("\n==================================================")
+        print("||    TESTING PDA POSTFIX (SHIFT-REDUCE)        ||")
+        print("==================================================")
+        expr = input("Masukkan Ekspresi: ")
+        expected = int(input("Ekspektasi output [0 (True)| 1 (False)]: "))
+        if expected == 0:
+            expected = True
+        elif expected == 1:
+            expected = False
+        else:
+            print("Invalid Verbose")
+            exit(1)
+        
         tokens = tokenize(expr)
         result = validate_postfix_pda(tokens, verbose=False)
         status = "PASSED" if result == expected else "FAILED"
         print(f"[{status}] \"{expr}\" -> {'VALID' if result else 'INVALID'}")
 
-    print("\n==================================================")
-    print("      TESTING PDA PREFIX (TOP-DOWN PREDICTIVE)    ")
-    print("==================================================")
-    for expr, expected in test_cases_prefix:
+    elif notation_choice == 2:
+        print("\n==================================================")
+        print("||    TESTING PDA PREFIX (TOP-DOWN PREDICTIVE)  ||")
+        print("==================================================")
+        expr = input("Masukkan Ekspresi: ")
+        expected = int(input("Ekspektasi output [0 (True)| 1 (False)]: "))
+        if expected == 0:
+            expected = True
+        elif expected == 1:
+            expected = False
+        else:
+            print("Invalid Verbose")
+            exit(1)
+
         tokens = tokenize(expr)
         result = validate_prefix_pda(tokens, verbose=False)
         status = "PASSED" if result == expected else "FAILED"
         print(f"[{status}] \"{expr}\" -> {'VALID' if result else 'INVALID'}")
+
+    else:
+        print("Invalid Notation")
 
 if __name__ == "__main__":
     run_test()
